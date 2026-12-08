@@ -1,7 +1,12 @@
 import React from "react";
+// @ts-ignore
+import { useLang } from '@rspress/core/runtime';
 import styles from './Blog.module.css';
+import { getBlogCopy } from './i18n';
 
 export const RssSubscriptionLink: React.FC<{ rssPath: string }> = ({ rssPath }) => {
+    const copy = getBlogCopy(useLang());
+
     return (
         <a
             href={rssPath}
@@ -21,7 +26,7 @@ export const RssSubscriptionLink: React.FC<{ rssPath: string }> = ({ rssPath }) 
                 <path d="M2 8C2 8.55228 2.44772 9 3 9H9" stroke="currentColor" strokeWidth="2" strokeLinecap="round"
                     strokeLinejoin="round" />
             </svg>
-            订阅RSS
+            {copy.rss}
         </a>
     );
 };

@@ -7,6 +7,7 @@ import styles from './Blog.module.css';
 import { RssSubscriptionLink } from './rssLink';
 import { BorderBeam } from './BorderBeam';
 import { useTiltEffect } from './useTiltEffect';
+import { getBlogCopy } from './i18n';
 
 export interface BlogItem {
     title: string;
@@ -55,11 +56,7 @@ const routeMatchesBlogPath = (routePath: string, blogPath: string) => {
 };
 
 const getFallbackSummary = (title: string, lang: string) => {
-    if (lang === 'zh') {
-        return `这是一篇关于"${title}"的文章。点击阅读更多了解详细内容。`;
-    }
-
-    return `An article about "${title}". Open it to read the full post.`;
+    return getBlogCopy(lang).fallbackSummary(title);
 };
 
 export const useBlogPages = (blogPath: string = '/blog/'): BlogItem[] => {
@@ -281,6 +278,7 @@ function SimpleBlogList({
 }
 
 function BlogToc({blogPages}: { blogPages: BlogItem[] }) {
+    const copy = getBlogCopy(useLang());
     const [activeId, setActiveId] = useState<string>('');
 
     useEffect(() => {
@@ -316,7 +314,7 @@ function BlogToc({blogPages}: { blogPages: BlogItem[] }) {
 
     return (
         <div className={styles.blogToc}>
-            <div className={styles.blogTocTitle}>ON THIS PAGE</div>
+            <div className={styles.blogTocTitle}>{copy.toc}</div>
             <nav className={styles.blogTocList}>
                 {blogPages.map(page => (
                     <div
